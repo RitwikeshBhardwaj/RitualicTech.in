@@ -1,371 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RitualicTech - Your business, run like a ritual</title>
-    <style>
-        /* Stone & olive theme */
-        :root {
-            --bg: #f4f1ea;
-            --text: #2a2622;
-            --accent: #2f5d50;
-            --accent-light: #e3ddd2;
-            --accent-dark: #1e2420;
-            --serif: 'Georgia', 'Times New Roman', serif;
-            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            --spacing-unit: 1rem;
-            --max-width: 800px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: var(--serif);
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        main {
-            flex: 1;
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 var(--spacing-unit);
-        }
-
-        h1, h2, h3 {
-            font-family: var(--serif);
-            font-weight: normal;
-            margin: 0;
-        }
-
-        h1 {
-            font-size: clamp(2rem, 5vw, 3rem);
-            line-height: 1.1;
-            margin-bottom: 0.5rem;
-        }
-
-        h2 {
-            font-size: clamp(1.5rem, 4vw, 2rem);
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .subtitle {
-            font-size: 1.125rem;
-            color: #5c564e;
-            margin-bottom: 1.5rem;
-            font-family: var(--sans);
-        }
-
-        .section {
-            margin-bottom: 3rem;
-        }
-
-        .intro {
-            text-align: center;
-            margin-top: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .intro h1 {
-            margin-bottom: 0.25rem;
-        }
-
-        .intro .subtitle {
-            margin-bottom: 1.5rem;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            background-color: var(--accent);
-            color: #f4f1ea;
-            border: none;
-            border-radius: 4px;
-            font-family: var(--sans);
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-            text-decoration: none;
-            margin-top: 1rem;
-        }
-
-        .cta-button:hover {
-            background-color: #24443d;
-        }
-
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .service {
-            background: #fff;
-            border: 1px solid var(--accent-light);
-            padding: 1rem;
-            border-radius: 4px;
-        }
-
-        .service h3 {
-            font-size: 1.125rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .service p {
-            font-size: 0.875rem;
-            color: #5c564e;
-            margin: 0;
-        }
-
-        .industries {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .industry {
-            background: #fff;
-            border: 1px solid var(--accent-light);
-            padding: 0.5rem 0.75rem;
-            border-radius: 4px;
-            font-size: 0.875rem;
-            color: var(--text);
-        }
-
-        .form-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .form-overlay.active {
-            display: flex;
-        }
-
-        .form-container {
-            background: #fff;
-            padding: 2rem;
-            border-radius: 4px;
-            width: 90%;
-            max-width: 500px;
-            position: relative;
-        }
-
-        .form-container h2 {
-            margin-bottom: 1rem;
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.25rem;
-            font-family: var(--sans);
-            font-size: 0.875rem;
-            font-weight: 600;
-        }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 0.5rem;
-            border: 1px solid var(--accent-light);
-            border-radius: 4px;
-            font-family: var(--sans);
-            font-size: 1rem;
-        }
-
-        .form-group textarea {
-            min-height: 5rem;
-            resize: vertical;
-        }
-
-        .form-group input:focus, .form-group textarea:focus {
-            outline: 2px solid var(--accent);
-            border-color: var(--accent);
-        }
-
-        .form-submit {
-            background-color: var(--accent);
-            color: #f4f1ea;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 4px;
-            font-family: var(--sans);
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            transition: background-color 0.2s ease;
-        }
-
-        .form-submit:hover {
-            background-color: #24443d;
-        }
-
-        .form-message {
-            margin-top: 1rem;
-            padding: 0.5rem;
-            border-radius: 4px;
-            display: none;
-        }
-
-        .form-message.success {
-            background: #e8f5e8;
-            color: #2a2622;
-            display: block;
-        }
-
-        .form-message.error {
-            background: #f8e8e8;
-            color: #2a2622;
-            display: block;
-        }
-
-        /* Utilities */
-        .center {
-            text-align: center;
-        }
-
-        @media (max-width: 600px) {
-            main {
-                padding: 0 0.5rem;
-            }
-            .services {
-                grid-template-columns: 1fr;
-            }
-            .form-container {
-                padding: 1.5rem;
-            }
-        }
-
-        /* Reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061b2c">
+  <meta name="description" content="RitualicTech helps businesses use AI and automation to improve everyday work.">
+  <title>RitualicTech — Ritualize the way work gets done</title>
+  <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--ink:#061722;--navy:#061b2c;--navy2:#092438;--teal:#16d8c6;--teal-soft:#63f2dc;--white:#f4fbfc;--text:rgba(244,251,252,.9);--secondary:rgba(222,238,242,.64);--quiet:rgba(190,216,224,.48);--line:rgba(187,219,227,.14);--sans:'DM Sans',Arial,sans-serif;--display:'Sora',Arial,sans-serif;--mono:'DM Mono',monospace;--max:1180px;--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 74% 17%,rgba(0,151,164,.09),transparent 34%),linear-gradient(155deg,#071d2d 0%,#061722 58%,#071b2b 100%);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}body:before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.027;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}::selection{background:var(--teal);color:var(--ink)}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.mono{font:500 11px var(--mono);letter-spacing:.04em;color:var(--teal-soft)}
+    .topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:6;background:rgba(6,27,44,.76);backdrop-filter:blur(16px)}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font:700 16px var(--display);letter-spacing:-.055em}.brand img{width:39px;height:39px;object-fit:contain}.brand b{color:var(--teal);font-weight:700}.navlinks{display:flex;gap:34px;align-items:center;color:var(--secondary);font-size:13px}.navlinks a{transition:color .18s ease}.navlinks a:hover{color:var(--teal-soft)}.nav-cta{border:1px solid rgba(22,216,198,.45);border-radius:5px;padding:10px 16px;color:var(--teal-soft)!important;font-size:12px;font-weight:700}.nav-cta:hover{background:rgba(22,216,198,.1)}
+    .hero{min-height:700px;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:30px;padding-top:72px;padding-bottom:82px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:660px;height:660px;right:-120px;top:5px;border-radius:50%;background:radial-gradient(circle,rgba(0,178,185,.12),rgba(0,178,185,0) 67%);pointer-events:none}.hero-copy,.hero-visual{position:relative;z-index:1}.hero-visual{margin:0}.eyebrow{display:flex;align-items:center;gap:11px;margin-bottom:22px}.eyebrow:before{content:"";display:block;width:26px;height:1px;background:var(--teal)}h1,h2,h3,p{margin-top:0}h1{font:650 clamp(43px,4.6vw,56px)/1.08 var(--display);letter-spacing:-.065em;margin-bottom:20px;max-width:540px;color:var(--text)}h1 span{color:inherit}.hero-copy>p{max-width:420px;color:var(--secondary);font-size:15px;line-height:1.75;margin-bottom:25px}.actions{display:flex;gap:13px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 19px;background:var(--teal);color:var(--ink);border:1px solid var(--teal);border-radius:5px;font-weight:700;font-size:13px;transition:transform .2s var(--ease-out),background .2s ease}.btn:hover{transform:translateY(-2px);background:var(--teal-soft)}.btn .arrow{font-size:18px;line-height:1}.btn-quiet{color:var(--text);background:transparent;border-color:var(--line)}.btn-quiet:hover{border-color:var(--teal);color:var(--teal-soft);background:transparent}.proof{display:flex;align-items:center;gap:10px;margin-top:21px;color:var(--quiet);font-size:11px}.proof i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px rgba(22,216,198,.7)}
+    .workflow-card{position:relative;padding:14px 10px 12px;background:linear-gradient(145deg,rgba(13,48,66,.76),rgba(6,23,36,.78));border:1px solid rgba(113,198,207,.2);border-radius:12px;box-shadow:0 36px 90px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(14px)}.workflow-card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(96,236,220,.055),transparent 36%,transparent 67%,rgba(33,139,173,.05))}.workflow-svg{display:block;width:100%;height:auto;overflow:visible;position:relative;z-index:1}.workflow-svg .route{fill:none;stroke:rgba(73,167,179,.4);stroke-width:1.5;stroke-dasharray:4 7;stroke-linecap:round}.workflow-svg .route-main{stroke:rgba(63,211,199,.55)}.workflow-svg .route-node{fill:#0b3748;stroke:rgba(70,190,192,.55);stroke-width:1.5}.workflow-svg .input-box,.workflow-svg .agent-box{fill:rgba(7,29,45,.91);stroke:rgba(133,190,198,.23);stroke-width:1.3}.workflow-svg .agent-box{fill:rgba(8,34,50,.91)}.workflow-svg .hub-box{fill:url(#hubGlass);stroke:rgba(47,226,205,.62);stroke-width:1.4}.workflow-svg .hub-orb{fill:url(#hubOrb);filter:url(#hubGlow)}.workflow-svg .hub-orbit{fill:none;stroke:rgba(102,241,221,.45);stroke-width:1}.workflow-svg .hub-core{fill:#83fff0;filter:url(#hubGlow)}.workflow-svg .node-title{font:600 20px var(--display);fill:rgba(244,251,252,.93);letter-spacing:-.03em}.workflow-svg .node-sub{font:500 15px var(--sans);fill:rgba(207,229,234,.58)}.workflow-svg .hub-title{font:650 20px var(--display);fill:rgba(244,251,252,.96);letter-spacing:-.04em}.workflow-svg .hub-sub{font:500 14px var(--sans);fill:rgba(207,229,234,.62)}.workflow-svg .top-label{font:500 13px var(--mono);fill:rgba(207,229,234,.54);letter-spacing:.07em}.workflow-svg .icon-stroke{fill:none;stroke:#54e8d7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}.workflow-svg .icon-fill{fill:rgba(22,216,198,.16);stroke:#54e8d7;stroke-width:1.5}.workflow-svg .status-bg{fill:rgba(22,216,198,.12);stroke:rgba(22,216,198,.43);stroke-width:1}.workflow-svg .status-text{font:500 14px var(--mono);fill:#7cf5e2}.workflow-svg .packet{fill:#8affec;filter:url(#packetGlow)}.workflow-svg .packet-core{fill:#fff}.workflow-svg .status-badge{opacity:0}.workflow-svg .pulse-ring{fill:none;stroke:#64f1dc;stroke-width:1.5;opacity:.55;transform-box:fill-box;transform-origin:center}.workflow-svg .motion,.workflow-svg .timed{pointer-events:none}.workflow-caption{display:flex;justify-content:space-between;gap:12px;padding:0 15px 3px;color:var(--quiet);font:10px var(--mono);letter-spacing:.035em}.workflow-caption span:last-child{color:rgba(99,242,220,.72)}
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(5,20,32,.32)}.ticker-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}.ticker-label{color:var(--quiet);font:11px var(--sans)}.ticker-items{display:flex;gap:30px;flex-wrap:wrap;color:var(--secondary);font:600 12px var(--display)}.ticker-items span:before{content:"";display:inline-block;width:5px;height:5px;border:1px solid var(--teal);border-radius:50%;margin:0 10px 2px 0;box-shadow:0 0 8px rgba(22,216,198,.35)}
+    section.content{padding:98px 0}.section-head{max-width:650px;margin-bottom:36px}.section-head .mono{display:flex;align-items:center;gap:10px;color:rgba(99,242,220,.78)}.section-head .mono:before{content:"";height:1px;width:20px;background:rgba(22,216,198,.65)}.section-head h2{font:600 clamp(31px,4vw,47px)/1.14 var(--display);letter-spacing:-.06em;margin:14px 0 13px;color:var(--text)}.section-head p{color:var(--secondary);font-size:14px;max-width:570px;margin:0;line-height:1.75}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{position:relative;overflow:hidden;padding:23px 22px 21px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,rgba(14,44,61,.72),rgba(7,28,43,.58));transition:border-color .2s ease,transform .2s var(--ease-out)}.service:before{content:"";position:absolute;left:22px;top:0;width:34px;height:1px;background:linear-gradient(90deg,var(--teal),transparent);opacity:.8}.service:hover{border-color:rgba(22,216,198,.4);transform:translateY(-2px)}.service .num{color:rgba(99,242,220,.72);font:11px var(--mono)}.service h3{font:600 17px var(--display);letter-spacing:-.035em;margin:16px 0 8px;color:var(--text)}.service p{font-size:12px;color:var(--secondary);line-height:1.75;margin:0}.service .tag{display:inline-block;margin-top:15px;border:1px solid rgba(126,167,177,.2);color:var(--quiet);border-radius:20px;padding:4px 9px;font:10px var(--mono)}
+    .approach{display:grid;grid-template-columns:.78fr 1.22fr;gap:90px;align-items:start}.approach .section-head{position:sticky;top:40px}.steps{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:21px 0;border-bottom:1px solid var(--line)}.step-no{font:12px var(--mono);color:rgba(99,242,220,.78);padding-top:2px}.step h3{font:600 16px var(--display);margin:0 0 6px;letter-spacing:-.02em;color:var(--text)}.step p{font-size:12px;color:var(--secondary);max-width:520px;margin:0;line-height:1.75}
+    .cta-panel{position:relative;overflow:hidden;background:linear-gradient(110deg,rgba(16,216,198,.08),rgba(17,105,141,.055) 50%,rgba(16,216,198,.035));border:1px solid rgba(22,216,198,.2);border-radius:10px;padding:43px;display:flex;align-items:center;justify-content:space-between;gap:30px;box-shadow:inset 0 1px rgba(255,255,255,.035)}.cta-panel:before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:1px;background:linear-gradient(transparent,var(--teal),transparent);opacity:.65}.cta-panel h2{font:600 clamp(27px,3.8vw,40px)/1.12 var(--display);letter-spacing:-.06em;margin:12px 0}.cta-panel p{color:var(--secondary);font-size:13px;margin:0;max-width:520px}.footer{border-top:1px solid var(--line);padding:26px 0 32px;color:var(--quiet);font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer .brand{color:var(--text)}.footer .brand img{width:31px;height:31px}.footer-note{font:10px var(--mono);text-align:right;color:var(--quiet)}
+    .modal{position:fixed;inset:0;background:rgba(1,10,18,.78);z-index:9;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}.modal.open{display:flex}.dialog{width:min(530px,100%);max-height:min(90vh,780px);overflow:auto;background:#0a2639;border:1px solid rgba(22,216,198,.28);border-radius:9px;padding:28px;box-shadow:0 28px 90px #0009}.dialog-top{display:flex;justify-content:space-between;align-items:start}.dialog h2{font:600 25px var(--display);letter-spacing:-.05em;margin:7px 0;color:var(--text)}.dialog p{font-size:12px;color:var(--secondary);margin-bottom:20px}.close{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:5px;width:34px;height:34px;cursor:pointer}.field{margin:13px 0}.field label{display:block;font-size:11px;color:var(--secondary);margin-bottom:6px}.field input,.field textarea{width:100%;border:1px solid rgba(151,191,199,.24);border-radius:5px;background:#071d2d;color:var(--text);padding:11px 12px;font-size:12px}.field input:focus,.field textarea:focus{outline:2px solid var(--teal);outline-offset:1px}.field textarea{min-height:92px;resize:vertical}.form-notice{font-size:11px!important;color:rgba(244,210,151,.78)!important;padding:10px 12px;border:1px solid rgba(240,200,134,.2);border-radius:5px;margin:12px 0!important;line-height:1.6}.dialog .btn{width:100%;cursor:pointer}.copy-status{min-height:18px;color:var(--teal-soft);font-size:11px;margin-top:8px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:980px){.hero{grid-template-columns:.9fr 1.1fr;gap:18px;min-height:640px}.workflow-card{padding:10px 6px}.workflow-caption{font-size:9px}.navlinks{gap:19px}.services{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:33px;padding-top:59px;padding-bottom:60px;min-height:0}.hero-copy{max-width:640px}.hero-visual{max-width:720px;width:100%;justify-self:center}.hero:after{right:-190px;top:280px}.approach{grid-template-columns:1fr;gap:24px}.approach .section-head{position:static}.ticker-inner{padding:15px 0}.cta-panel{padding:34px;align-items:flex-start;flex-direction:column}}
+    @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 36px))}.topbar{height:65px}.brand{font-size:14px}.brand img{width:34px;height:34px}.navlinks>a:not(.nav-cta){display:none}.nav-cta{padding:8px 10px;font-size:11px}.hero{padding-top:47px;padding-bottom:47px;gap:27px}h1{font-size:clamp(39px,11vw,50px)}.hero-copy>p{font-size:14px;max-width:360px}.actions .btn{width:100%}.workflow-card{padding:8px 3px 8px;border-radius:8px}.workflow-caption{padding:0 8px 2px;font-size:8px}.ticker-inner{align-items:flex-start;gap:10px}.ticker-items{gap:10px 12px;font-size:11px}section.content{padding:70px 0}.services{grid-template-columns:1fr}.section-head{margin-bottom:27px}.service{padding:20px}.cta-panel{padding:27px 22px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-note{text-align:left}.dialog{padding:21px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.workflow-svg .motion,.workflow-svg .timed{display:none!important}.workflow-svg .status-badge{opacity:1!important}.workflow-svg .pulse-ring{opacity:.25!important}.btn:hover,.service:hover{transform:none}}
+    @media(hover:hover) and (pointer:fine){.service:hover{transform:translateY(-2px)}}
     </style>
 </head>
 <body>
-    <main>
-        <section class="intro section">
-            <h1>RitualicTech</h1>
-            <p class="subtitle">Your business, run like a ritual.</p>
-            <p>Lead follow-up, retail, customer support, HR, bookkeeping and marketing — handled the same way, every day.</p>
-            <button class="cta-button" id="enquireBtn" aria-label="Open enquiry form">Book a conversation</button>
-        </section>
-
-        <section class="section">
-            <h2>What we take on</h2>
-            <div class="services">
-                <div class="service">
-                    <h3>Lead follow-up & plan conversion</h3>
-                    <p>Every industry we work with</p>
-                </div>
-                <div class="service">
-                    <h3>Retail</h3>
-                    <p>Inventory, sales, and customer experience</p>
-                </div>
-                <div class="service">
-                    <h3>Customer support</h3>
-                    <p>Help desk, ticketing, and client communication</p>
-                </div>
-                <div class="service">
-                    <h3>HR</h3>
-                    <p>Recruitment, payroll, and employee management</p>
-                </div>
-                <div class="service">
-                    <h3>Bookkeeping</h3>
-                    <p>Accounting, invoicing, and financial tracking</p>
-                </div>
-                <div class="service">
-                    <h3>Marketing</h3>
-                    <p>Social media, campaigns, and brand presence</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <h2>Who we work with</h2>
-            <p>Businesses that need the same careful attention every day.</p>
-            <div class="industries">
-                <span class="industry">D2C brands</span>
-                <span class="industry">Solar</span>
-                <span class="industry">Study</span>
-                <span class="industry">Events</span>
-                <span class="industry">Diagnostics</span>
-                <span class="industry">Interiors</span>
-                <span class="industry">Travel</span>
-                <span class="industry">CA & tax firms</span>
-                <span class="industry">Education</span>
-                <span class="industry">Real estate</span>
-                <span class="industry">Automotive</span>
-                <span class="industry">Hospitality</span>
-                <span class="industry">Hospitals</span>
-            </div>
-        </section>
-
-        <section class="section center">
-            <h2>Ready to run like a ritual?</h2>
-            <button class="cta-button" id="enquireBottom">Book a conversation</button>
-        </section>
-    </main>
-
-    <div id="formOverlay" class="form-overlay">
-        <div class="form-container">
-            <h2>Enquire about automation</h2>
-            <form id="contactForm">
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required placeholder="Your full name">
-                </div>
-                <div class="form-group">
-                    <label for="business">Business name</label>
-                    <input type="text" id="business" name="business" required placeholder="Your business name">
-                </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="text" id="email" name="email" required type="email" placeholder="you@business.com">
-                </div>
-                <div class="form-group">
-                    <label for="phone">Phone (optional)</label>
-                    <input type="text" id="phone" name="phone" placeholder="Your phone number">
-                </div>
-                <div class="form-group">
-                    <label for="message">What would you like automated?</label>
-                    <textarea id="message" name="message" placeholder="Briefly describe your workflow needs"></textarea>
-                </div>
-                <button type="submit" class="form-submit">Submit enquiry</button>
-                <div id="formMessage" class="form-message"></div>
-            </form>
-            <button class="cta-button" style="margin-top:1rem;background:#5c564e;" id="closeForm">Close</button>
-        </div>
-    </div>
-    <script src="script.js"></script>
+  <header class="topbar"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#top"><img src="logo-mark.svg" alt=""><span>Ritualic<b>Tech</b></span></a><div class="navlinks"><a href="#services">What we automate</a><a href="#approach">How we work</a><a href="#contact" class="nav-cta">Request a consultation <span aria-hidden="true">↗</span></a></div></nav></header>
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow mono">AI & automation consulting</div><h1 id="hero-title">Ritualize the way<br>work gets done.</h1><p>We help businesses put AI and automation to work on everyday tasks.</p><div class="actions"><a class="btn" href="#contact">Book a consultation <span class="arrow" aria-hidden="true">↗</span></a></div><div class="proof"><i aria-hidden="true"></i> From first request to clear next steps.</div></div>
+      <figure class="hero-visual" aria-label="Illustrative example of an AI-assisted business workflow"><div class="workflow-card"><svg class="workflow-svg" viewBox="0 0 800 440" role="img" aria-labelledby="workflow-title workflow-description">
+        <title id="workflow-title">A RitualicTech workflow example</title><desc id="workflow-description">An inbound lead and a calendar request enter the AI Ops Manager. The manager sends the lead to Sales and the Founder Brief, and routes the calendar request to HR and Admin. This is an illustration, not a live system.</desc>
+        <defs><linearGradient id="hubGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123c4b"/><stop offset=".58" stop-color="#0a2c41"/><stop offset="1" stop-color="#082335"/></linearGradient><radialGradient id="hubOrb"><stop stop-color="#b7fff3"/><stop offset=".22" stop-color="#5af2df"/><stop offset=".62" stop-color="#13bdbb" stop-opacity=".75"/><stop offset="1" stop-color="#13bdbb" stop-opacity="0"/></radialGradient><filter id="hubGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="packetGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><path id="lead-path" d="M210 111 C248 111 255 220 292 220"/><path id="calendar-path" d="M210 370 C257 370 258 270 292 270 C365 270 432 267 508 236 C548 264 548 350 580 350"/><path id="sales-path" d="M508 208 C544 180 549 92 580 92"/><path id="brief-path" d="M508 229 C536 224 550 224 580 224"/></defs>
+        <text class="top-label" x="24" y="30">EXAMPLE WORKFLOW</text><text class="top-label" x="638" y="30">TEAM OUTCOMES</text>
+        <path class="route route-main" d="M210 111 C248 111 255 220 292 220"/><path class="route" d="M210 370 C257 370 258 270 292 270 C365 270 432 267 508 236 C548 264 548 350 580 350"/><path class="route route-main" d="M508 208 C544 180 549 92 580 92"/><path class="route route-main" d="M508 229 C536 224 550 224 580 224"/>
+        <circle class="route-node" cx="247" cy="150" r="4"/><circle class="route-node" cx="548" cy="145" r="4"/><circle class="route-node" cx="548" cy="308" r="4"/>
+        <rect class="input-box" x="24" y="68" width="186" height="86" rx="12"/><rect class="input-box" x="24" y="327" width="186" height="86" rx="12"/>
+        <rect class="agent-box" x="580" y="48" width="196" height="88" rx="12"/><rect class="agent-box" x="580" y="180" width="196" height="88" rx="12"/><rect class="agent-box" x="580" y="306" width="196" height="88" rx="12"/>
+        <rect class="hub-box" x="292" y="151" width="216" height="148" rx="20"/><circle class="pulse-ring" cx="400" cy="203" r="37"><animate class="timed" attributeName="r" values="37;37;46;37;37" keyTimes="0;.14;.19;.25;1" dur="5s" repeatCount="indefinite"/></circle><circle class="hub-orb" cx="400" cy="203" r="29"/><circle class="hub-core" cx="400" cy="203" r="5"><animate class="timed" attributeName="r" values="5;5;7;5;5" keyTimes="0;.14;.19;.25;1" dur="5s" repeatCount="indefinite"/></circle>
+        <path class="icon-stroke" d="M109 82h16v14h-16zM112 86h10M112 90h7"/><text class="node-title" x="117" y="117" text-anchor="middle">Inbound lead</text><text class="node-sub" x="117" y="138" text-anchor="middle">Website · WhatsApp</text>
+        <path class="icon-stroke" d="M109 340h16v14h-16zM109 344h16M113 337v5M121 337v5M113 349h3M119 349h3"/><text class="node-title" x="117" y="376" text-anchor="middle">Calendar request</text><text class="node-sub" x="117" y="397" text-anchor="middle">Booking · schedule</text>
+        <path class="icon-stroke" d="M602 79h20v20h-20zM607 85h10M607 90h7M607 95h8"/><text class="node-title" x="633" y="88">Sales agent</text><g class="status-badge"><rect class="status-bg" x="633" y="103" width="119" height="23" rx="11"/><text class="status-text" x="643" y="119">Quote sent</text><animate class="timed" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.32;.35;.48;.53;1" dur="5s" repeatCount="indefinite"/></g>
+        <path class="icon-stroke" d="M602 210h20v20h-20zM607 215h10M607 220h10M607 225h7"/><text class="node-title" x="633" y="220">Founder brief</text><g class="status-badge"><rect class="status-bg" x="633" y="235" width="132" height="23" rx="11"/><text class="status-text" x="643" y="251">3 points sent</text><animate class="timed" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.32;.35;.48;.53;1" dur="5s" repeatCount="indefinite"/></g>
+        <path class="icon-stroke" d="M602 336h20v20h-20zM607 341h10M607 346h10M607 351h7"/><text class="node-title" x="633" y="346">HR / Admin</text><g class="status-badge"><rect class="status-bg" x="633" y="361" width="125" height="23" rx="11"/><text class="status-text" x="643" y="377">CRM updated</text><animate class="timed" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.64;.67;.82;.87;1" dur="5s" repeatCount="indefinite"/></g>
+        <text class="hub-title" x="400" y="254" text-anchor="middle">AI Ops Manager</text><text class="hub-sub" x="400" y="278" text-anchor="middle">Checks rules · routes work</text>
+        <circle class="packet motion" r="5"><animateMotion dur="5s" keyTimes="0;.02;.14;.2;1" keyPoints="0;0;1;1;1" calcMode="linear" repeatCount="indefinite"><mpath href="#lead-path"/></animateMotion><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.02;.14;.2;1" dur="5s" repeatCount="indefinite"/></circle><circle class="packet-core motion" r="1.8"><animateMotion dur="5s" keyTimes="0;.02;.14;.2;1" keyPoints="0;0;1;1;1" calcMode="linear" repeatCount="indefinite"><mpath href="#lead-path"/></animateMotion><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.02;.14;.2;1" dur="5s" repeatCount="indefinite"/></circle>
+        <circle class="packet motion" r="4.5"><animateMotion dur="5s" keyTimes="0;.24;.38;.48;1" keyPoints="0;0;1;1;1" calcMode="linear" repeatCount="indefinite"><mpath href="#sales-path"/></animateMotion><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.24;.27;.48;1" dur="5s" repeatCount="indefinite"/></circle><circle class="packet motion" r="4.5"><animateMotion dur="5s" keyTimes="0;.24;.38;.48;1" keyPoints="0;0;1;1;1" calcMode="linear" repeatCount="indefinite"><mpath href="#brief-path"/></animateMotion><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.24;.27;.48;1" dur="5s" repeatCount="indefinite"/></circle>
+        <circle class="packet motion" r="4.5"><animateMotion dur="5s" keyTimes="0;.5;.65;.8;1" keyPoints="0;0;1;1;1" calcMode="linear" repeatCount="indefinite"><mpath href="#calendar-path"/></animateMotion><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.5;.53;.8;1" dur="5s" repeatCount="indefinite"/></circle>
+      </svg><figcaption class="workflow-caption"><span>One connected workflow</span><span>People stay in control</span></figcaption></div></figure></section>
+    <div class="ticker"><div class="wrap ticker-inner"><span class="ticker-label">Where we can help</span><div class="ticker-items"><span>Lead follow-up</span><span>People operations</span><span>Customer care</span><span>Finance workflows</span><span>AI assistants</span></div></div></div>
+    <section class="content wrap" id="services"><div class="section-head"><span class="mono">Where we help</span><h2>Good automation starts with the task.</h2><p>We work across industries to find repeatable tasks where AI and automation can help.</p></div><div class="services">
+      <article class="service"><span class="num">01 — GROWTH</span><h3>Lead flow & sales operations</h3><p>Capture enquiries, route them to the right person, keep your CRM tidy, and make timely follow-up easier.</p><span class="tag">CRM · Routing · Follow-up</span></article>
+      <article class="service"><span class="num">02 — EXPERIENCE</span><h3>Customer support</h3><p>Organise incoming requests, surface useful answers, and help your team respond consistently.</p><span class="tag">Inbox · Help desk · Knowledge</span></article>
+      <article class="service"><span class="num">03 — PEOPLE</span><h3>HR & team operations</h3><p>Coordinate recruiting steps, onboarding checklists, approvals, and recurring internal requests.</p><span class="tag">Hiring · Onboarding · Approvals</span></article>
+      <article class="service"><span class="num">04 — OPERATIONS</span><h3>Everyday business workflows</h3><p>Reduce rekeying and status chasing across inventory, scheduling, documents, and routine tasks.</p><span class="tag">Systems · Tasks · Handoffs</span></article>
+      <article class="service"><span class="num">05 — FINANCE</span><h3>Finance administration</h3><p>Streamline invoice handling, expense collection, reminders, and the checks that support accurate records.</p><span class="tag">Invoices · Records · Reminders</span></article>
+      <article class="service"><span class="num">06 — INTELLIGENCE</span><h3>AI where it earns its place</h3><p>Use AI for drafting, extraction, classification, and search—with clear limits and people reviewing important decisions.</p><span class="tag">AI · Review · Guardrails</span></article>
+    </div></section>
+    <section class="content wrap" id="approach"><div class="approach"><div class="section-head"><span class="mono">How we work</span><h2>Clear, useful, dependable.</h2><p>We make the process understandable and keep people in control.</p></div><div class="steps">
+      <article class="step"><span class="step-no">01</span><div><h3>Understand the workflow</h3><p>We map the steps, the handoffs, and where people need to stay involved.</p></div></article>
+      <article class="step"><span class="step-no">02</span><div><h3>Choose what fits</h3><p>We use simple automation or AI where it solves a real problem.</p></div></article>
+      <article class="step"><span class="step-no">03</span><div><h3>Build and explain</h3><p>We check common and unusual cases, then show your team how it works.</p></div></article>
+      <article class="step"><span class="step-no">04</span><div><h3>Keep it dependable</h3><p>Clear ownership and failure alerts keep the workflow manageable.</p></div></article>
+    </div></div></section>
+    <section class="wrap" id="contact" style="padding:10px 0 100px"><div class="cta-panel"><div><span class="mono">Start with one task</span><h2>Let’s talk automation.</h2><p>Tell us what your team repeats and where the process gets stuck.</p></div><a href="#contact" class="btn" data-enquire>Request a consultation <span class="arrow" aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#top"><img src="logo-mark.svg" alt=""><span>Ritualic<b>Tech</b></span></a><span>Thoughtful automation for the work behind your work.</span><span class="footer-note">© <span id="year"></span> RITUALICTECH</span></div></footer>
+  <div class="modal" id="enquiryModal" aria-hidden="true"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-top"><div><span class="mono">Book an automation consultation</span><h2 id="dialogTitle">What would you like to improve?</h2></div><button class="close" type="button" aria-label="Close enquiry form">×</button></div><p>Share a little context and we’ll use it to prepare for your consultation.</p><form id="enquiryForm"><div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div><div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div><div class="field"><label for="company">Business or team</label><input id="company" name="company" autocomplete="organization" maxlength="120"></div><div class="field"><label for="workflow">The task or process you want to discuss</label><textarea id="workflow" name="workflow" required maxlength="2000" placeholder="What happens today, and where does it get stuck?"></textarea></div><div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div><p class="form-notice">Your details will be saved in RitualicTech’s private enquiry inbox so we can follow up about your consultation. Avoid including sensitive personal or health information.</p><button class="btn" type="submit">Request a consultation <span class="arrow" aria-hidden="true">↗</span></button><div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div></form></div></div>
+  <script src="script.js" defer></script>
 </body>
 </html>

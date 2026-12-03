@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">RitualicTech emblem</title>
+  <desc id="desc">Teal lightning bolt inside a deep navy gear and circular arrow.</desc>
+  <defs>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5af2df"/><stop offset=".5" stop-color="#10c8c2"/><stop offset="1" stop-color="#087a9d"/></linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a3850"/><stop offset="1" stop-color="#03101e"/></linearGradient>
+  </defs>
+  <!-- Open circular arrow -->
+  <path fill="url(#navy)" d="M340 58a212 212 0 0 1 82 348l44 66h-82l-77-112 39-18a158 158 0 0 0-26-245z"/>
+  <!-- Gear silhouette with a deliberate opening on the right -->
+  <path fill="url(#navy)" d="m183 37 32 36a174 174 0 0 1 51-8l17-48 58 12-2 51a175 175 0 0 1 39 30l45-21 32 50-38 34a174 174 0 0 1 8 49l46 21-15 57-50-4a175 175 0 0 1-30 39l23 46-49 34-37-37a174 174 0 0 1-51 9l-18 48-57-15 2-50a175 175 0 0 1-39-30l-45 22-33-50 38-35a174 174 0 0 1-8-49l-47-20 15-58 50 3a175 175 0 0 1 30-39l-22-46 49-34z"/>
+  <path fill="#0b263a" d="M260 105a150 150 0 1 0 0 300 150 150 0 0 0 0-300zm0 39a111 111 0 1 1 0 222 111 111 0 0 1 0-222z" fill-rule="evenodd"/>
+  <!-- Stylized R / circuit path -->
+  <path fill="url(#teal)" d="M145 188h228v39H267c-17 0-27 8-34 24l-70 157-43-20 57-126H136z"/>
+  <path fill="url(#teal)" d="M171 167c22-38 57-59 99-59 44 0 79 20 101 59h-49c-14-15-31-22-52-22-20 0-37 8-51 22z"/>
+  <path fill="url(#teal)" d="M126 255h34v91l28 31-25 31c-40-35-60-83-60-139v-14z"/>
+  <path fill="url(#teal)" d="M355 255h34v14c0 52-20 98-57 133l-25-31c31-27 48-62 48-102z"/>
+  <path fill="url(#teal)" d="m236 385 82-21-59 105-2-56-74 22z"/>
+</svg>

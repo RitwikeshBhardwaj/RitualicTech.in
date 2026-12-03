@@ -1,69 +1,57 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const enquireBtns = document.querySelectorAll('#enquireBtn, #enquireBottom');
-    const formOverlay = document.getElementById('formOverlay');
-    const closeFormBtn = document.getElementById('closeForm');
-    const contactForm = document.getElementById('contactForm');
-    const formMessage = document.getElementById('formMessage');
+(() => {
+  const modal = document.getElementById('enquiryModal');
+  const form = document.getElementById('enquiryForm');
+  const status = document.getElementById('copyStatus');
+  const closeButton = modal.querySelector('.close');
+  let previousFocus;
 
-    // Open form
-    enquireBtns.forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            console.log('Button clicked:', btn.id);
-            formOverlay.classList.add('active');
-        });
-    });
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Close form
-    closeFormBtn.addEventListener('click', function() {
-        formOverlay.classList.remove('active');
-        formMessage.style.display = 'none';
-    });
+  function openModal(event) {
+    event.preventDefault();
+    previousFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    form.querySelector('input').focus();
+  }
 
-    // Form submission (simulated)
-    contactForm.addEventListener('submit', async function(e) {
-        e.preventDefault();
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    status.textContent = '';
+    if (previousFocus) previousFocus.focus();
+  }
 
-        const formData = new FormData(this);
-        const data = Object.fromEntries(formData);
+  document.querySelectorAll('[data-enquire]').forEach((link) => link.addEventListener('click', openModal));
+  closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
 
-        // Show loading state
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Submitting...';
-        submitBtn.disabled = true;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
 
-        try {
-            // Simulate network delay
-            await new Promise(resolve => setTimeout(resolve, 1000));
-
-            // In a real implementation, this would POST to a backend endpoint
-            // that writes to Google Sheets or Airtable.
-            // For now, we just show success message.
-
-            formMessage.textContent = 'Enquiry submitted successfully. We will contact you soon.';
-            formMessage.className = 'form-message success';
-            formMessage.style.display = 'block';
-
-            // Log to console for debugging
-            console.log('Enquiry submitted:', data);
-
-        } catch (error) {
-            formMessage.textContent = 'There was an error submitting your enquiry. Please try again.';
-            formMessage.className = 'form-message error';
-            formMessage.style.display = 'block';
-            console.error('Submission error:', error);
-        } finally {
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-        }
-    });
-
-    // Close form when clicking outside
-    formOverlay.addEventListener('click', function(e) {
-        if (e.target === formOverlay) {
-            formOverlay.classList.remove('active');
-            formMessage.style.display = 'none';
-        }
-    });
-});
+    const fields = Object.fromEntries(new FormData(form));
+    try {
+      const response = await fetch('/api/submit-enquiry', {
+        method: 'POST',
+        body: JSON.stringify(fields),
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || 'Enquiry could not be saved.');
+      status.textContent = 'Your consultation request has been received. We’ll follow up soon.';
+      form.reset();
+    } catch (error) {
+      status.textContent = error.message === 'Failed to fetch'
+        ? 'We could not reach the enquiry service. Please try again in a moment.'
+        : (error.message || 'We could not save your request. Please try again.');
+    }
+  });
+})();
