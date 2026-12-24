@@ -1,0 +1,1 @@
+Verification: headless Chrome (desktop 1440px, mobile 390px) — all logo assets load with HTTP 200, no console errors or horizontal overflow. Assets are pure vector paths with no embedded raster data.
