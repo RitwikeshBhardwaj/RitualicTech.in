@@ -4,7 +4,11 @@ Responsive static landing page for RitualicTech, an AI and business automation c
 
 ## Brand direction
 
-The page uses the provided logo's midnight navy, teal, and cyan palette. `logo-mark.svg` is a simplified, scalable interpretation of the emblem and is included in this Vercel project. The original `logo.png` has full shading and wordmark, but should be copied into this project if you want to serve it from the deployed site.
+The page uses the supplied RitualicTech logo's midnight navy (`#2A4052`) and blue (`#097FD0`). All logo artwork is vector-traced from the supplied image and served from this project:
+
+- `logo-mark.svg` — emblem-only mark used in the header and footer, beside the brand name.
+- `favicon.svg` — emblem on a light tile used for the browser tab icon.
+- `logo.svg` — full stacked RITUALIC TECH lockup for any larger or off-site use (social, proposals, etc.).
 
 ## Enquiry storage on Vercel
 

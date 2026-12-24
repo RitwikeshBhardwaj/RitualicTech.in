@@ -42,6 +42,13 @@ backups/
 exports/
 private-data/
 
+# Raw design source files (export final web assets as SVG/PNG/WebP instead)
+*.ai
+*.psd
+*.sketch
+*.xcf
+/PHOTO-*.jpg
+
 # Logs and temporary files
 *.log
 npm-debug.log*
