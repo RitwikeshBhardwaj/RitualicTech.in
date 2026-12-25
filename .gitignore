@@ -17,6 +17,10 @@ coverage/
 !.env.example
 !.env.sample
 !.env.template
+.npmrc
+.netrc
+.aws/credentials
+.ssh/
 .vercel/
 .supabase/
 supabase/.temp/
@@ -24,13 +28,20 @@ supabase/.temp/
 # Private keys, certificates, credentials, and service-account exports
 *.pem
 *.key
+*.p8
 *.p12
 *.pfx
+*.jks
+*.keystore
 id_rsa*
 id_ed25519*
 credentials*.json
 service-account*.json
 secrets*.json
+
+# Local infrastructure state
+*.tfstate
+*.tfstate.*
 
 # Local databases and data exports
 *.sqlite

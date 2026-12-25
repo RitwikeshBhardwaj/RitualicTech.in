@@ -28,11 +28,33 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,a
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.workflow-svg .motion,.workflow-svg .timed{display:none!important}.workflow-svg .status-badge{opacity:1!important}.workflow-svg .pulse-ring{opacity:.25!important}.btn:hover,.service:hover{transform:none}}
     @media(hover:hover) and (pointer:fine){.service:hover{transform:translateY(-2px)}}
     </style>
+  <style>
+    .hero-copy{grid-column:1;grid-row:1}
+    .hero-visual{grid-column:2;grid-row:1}
+    .pain-section{grid-column:1/-1;grid-row:2;position:relative;z-index:1;padding-top:25px;border-top:1px solid var(--line)}
+    .pain-section h2{max-width:900px;font:600 clamp(30px,3.7vw,42px)/1.13 var(--display);letter-spacing:-.055em;margin:0 0 10px;color:var(--text)}
+    .pain-section p{max-width:820px;color:var(--secondary);font-size:14px;line-height:1.7;margin:0 0 17px}
+    .pain-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+    .pain-list li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);color:var(--secondary);font-size:13px;line-height:1.5}
+    .pain-list li:nth-child(5){grid-column:1}
+    .pain-number{font:11px var(--mono);color:var(--teal-soft);padding-top:2px}
+    @media(max-width:760px){
+      .hero-copy,.hero-visual,.pain-section{grid-column:1;grid-row:auto}
+      .pain-section{padding-top:20px}
+    }
+    @media(max-width:560px){
+      .pain-section h2{font-size:clamp(29px,8vw,36px)}
+      .pain-section p{font-size:13px}
+      .pain-list{grid-template-columns:1fr}
+      .pain-list li:nth-child(5){grid-column:auto}
+    }
+  </style>
 </head>
 <body>
   <header class="topbar"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#top"><img src="logo-mark.svg" alt=""><span>Ritualic<b>Tech</b></span></a><div class="navlinks"><a href="#services">What we automate</a><a href="#approach">How we work</a><a href="#contact" class="nav-cta">Request a consultation <span aria-hidden="true">↗</span></a></div></nav></header>
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow mono">AI & automation consulting</div><h1 id="hero-title">Ritualize the way<br>work gets done.</h1><p>We help businesses put AI and automation to work on everyday tasks.</p><div class="actions"><a class="btn" href="#contact">Book a consultation <span class="arrow" aria-hidden="true">↗</span></a></div><div class="proof"><i aria-hidden="true"></i> From first request to clear next steps.</div></div>
+      <section class="pain-section" aria-labelledby="pain-title"><h2 id="pain-title">Why Most Business Automations Stop Working After Week One</h2><p>Most tools are easy to turn on—they're hard to keep running when real customers, busy staff, and daily exceptions hit.</p><ol class="pain-list"><li><span class="pain-number" aria-hidden="true">01</span><span>You Still Copy-Paste Data Between WhatsApp, Excel, and Your CRM</span></li><li><span class="pain-number" aria-hidden="true">02</span><span>Your System Stops Working, and Nobody Tells You</span></li><li><span class="pain-number" aria-hidden="true">03</span><span>Only One Person Knows How the Automation Works</span></li><li><span class="pain-number" aria-hidden="true">04</span><span>One Unusual Customer Question Breaks the Entire Setup</span></li><li><span class="pain-number" aria-hidden="true">05</span><span>You Automate a Messy Process and Just Make Mistakes Faster</span></li></ol></section>
       <figure class="hero-visual" aria-label="Illustrative example of an AI-assisted business workflow"><div class="workflow-card"><svg class="workflow-svg" viewBox="0 0 800 440" role="img" aria-labelledby="workflow-title workflow-description">
         <title id="workflow-title">A RitualicTech workflow example</title><desc id="workflow-description">An inbound lead and a calendar request enter the AI Ops Manager. The manager sends the lead to Sales and the Founder Brief, and routes the calendar request to HR and Admin. This is an illustration, not a live system.</desc>
         <defs><linearGradient id="hubGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123c4b"/><stop offset=".58" stop-color="#0a2c41"/><stop offset="1" stop-color="#082335"/></linearGradient><radialGradient id="hubOrb"><stop stop-color="#b7fff3"/><stop offset=".22" stop-color="#5af2df"/><stop offset=".62" stop-color="#13bdbb" stop-opacity=".75"/><stop offset="1" stop-color="#13bdbb" stop-opacity="0"/></radialGradient><filter id="hubGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="packetGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><path id="lead-path" d="M210 111 C248 111 255 220 292 220"/><path id="calendar-path" d="M210 370 C257 370 258 270 292 270 C365 270 432 267 508 236 C548 264 548 350 580 350"/><path id="sales-path" d="M508 208 C544 180 549 92 580 92"/><path id="brief-path" d="M508 229 C536 224 550 224 580 224"/></defs>
